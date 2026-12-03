@@ -1,13 +1,47 @@
-<input type="text" id="nome" placeholder="Nome do produto">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Roupas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="topo">
+            <h1>Loja de Roupas</h1>
+            <p>Cadastre e visualize os produtos da loja.</p>
+        </header>
 
-<input type="text" id="imagem" placeholder="Link da imagem">
+        <section class="formulario">
+            <h2>Cadastrar produto</h2>
 
-<input type="number" id="preco" placeholder="Preço" step="0.01">
+            <form id="formProduto">
+                <label for="nome">Nome do produto</label>
+                <input id="nome" type="text" placeholder="Ex.: Camiseta Básica" required>
 
-<textarea id="descricao" placeholder="Descrição"></textarea>
+                <label for="preco">Preço (R$)</label>
+                <input id="preco" type="number" min="0" step="0.01" placeholder="Ex.: 59.90" required>
 
-<button onclick="salvar()">Salvar produto</button>
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" rows="3" placeholder="Descreva o produto"></textarea>
 
-<p id="mensagem"></p>
+                <label for="imagem">URL da imagem</label>
+                <input id="imagem" type="url" placeholder="https://site.com/imagem.jpg">
 
-<ul id="lista"></ul>
+                <button id="btnSalvar" type="submit">Salvar produto</button>
+            </form>
+            <p id="mensagem" aria-live="polite"></p>
+        </section>
+
+        <section class="secao-produtos">
+            <h2>Produtos cadastrados</h2>
+            <div id="lista" class="produtos-container">
+                <!-- Os cards serão criados pelo JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
